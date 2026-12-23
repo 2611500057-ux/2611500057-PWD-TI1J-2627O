@@ -1,70 +1,85 @@
-# pertemuan-12
+# Pertemuan 12
 
-- menyalin artefak p11 untuk dijadikan baseline p12
-- memeriksa kembali tampilan localhost dan kelengkapan berkas
-- memeriksa basis data dan kesiapan tabel kontak p12
-- Contoh kueri yang berisiko adalah menggabungkan nilai masukan langsung
-  ke dalam teks SQL, seperti contoh $sql pada modul. Jika masukan berisi
-  karakter khusus SQL, susunan kueri dapat terpengaruh.
-- Nilai masukan diikat ke parameter secara terpisah dari struktur
-  perintah SQL sebelum kueri dijalankan.
-- Jumlah, urutan, dan tipe parameter harus sesuai dengan kolom dan
-  placeholder pada kueri.
-- menambahkan require_once("fungsi.php"); dan memeriksa apakah masih berfungsi
-  require_once("koneksi.php");
-- Hasil pengujian:
-- Halaman dibuka: Request Method GET.
-- Formulir dikirim: Request Method POST.
-- Tidak muncul galat PHP.
-- Kode pengambilan dan normalisasi sudah ditambahkan ke index.php.
-- Pengujian spasi akan diperiksa pada tahap pengujian berikutnya.
-- Hasil pemeriksaan:
-- Halaman P12 dibuka di browser tanpa galat PHP.
-- Pengujian setiap aturan validasi: belum dilakukan.
-- PHP mengambil minat sebagai larik, hanya menerima pilihan HTML atau CSS,
-  memastikan minimal satu pilihan, lalu menggabungkan pilihan dengan implode().
-  - Masukan tidak valid ditolak oleh validasi PHP.
-- Pesan kesalahan tampil sesuai aturan yang dilanggar.
-- Nilai formulir tetap terisi kembali setelah validasi gagal.
-- Masukan valid berhasil disimpan ke tabel `tbl_kontak_2611500061`.
-- Record baru terlihat di phpMyAdmin.
-- Atribut formulir `data-validation` sudah dikembalikan ke `contact`.
-- Kueri INSERT menambahkan delapan nilai formulir ke tabel
-  tbl_kontak_2611500061. Kueri menggunakan delapan placeholder (?).
-  Kolom id tidak dicantumkan karena menggunakan AUTO_INCREMENT.
-- Hasil pemeriksaan:
-  Nama tabel, delapan kolom, dan delapan placeholder sudah diperiksa.
-- Statement disiapkan menggunakan mysqli_prepare() dengan koneksi
-  $koneksi dan kueri $sqlInsert. Hasilnya diperiksa menggunakan if ($stmt).
-  Jika persiapan gagal, pesan kesalahan dan nilai formulir disimpan
-  ke session.
-- Hasil pemeriksaan: kode dan penanganan kegagalan sudah diperiksa.
-- Parameter diikat menggunakan mysqli_stmt_bind_param().
-  Terdapat delapan variabel sesuai delapan placeholder.
-  Semester menggunakan tipe integer (i), sedangkan tujuh nilai
-  lainnya menggunakan tipe string (s).
-- Hasil pemeriksaan: jumlah, urutan, dan tipe parameter sudah diperiksa.
-- Hasil mysqli_stmt_execute() diperiksa dengan percabangan if.
-  Kondisi berhasil menyimpan pesan keberhasilan ke session.
-  Kondisi gagal menyimpan pesan kesalahan dan old input.
-- Hasil pemeriksaan: penanganan kondisi berhasil dan gagal sudah diperiksa
-- mysqli_stmt_close($stmt) berada setelah pemeriksaan hasil
-mysqli_stmt_execute() dan masih di dalam blok if ($stmt).
-- Hasil pemeriksaan: urutan penutupan statement sudah benar.
-- Lima record terlihat pada tabel tbl_kontak_2611500061.
-- Record nomor 4 dan 5 berisi data pengujian yang sama karena formulir
-  valid dikirim dua kali.
-- Nilai pada record sesuai dengan data yang dikirim melalui formulir.
-- Kode penanganan jika mysqli_stmt_execute() gagal sudah diperiksa.
-- Kegagalan INSERT tidak dipaksakan dengan mengubah tabel atau database.
-- Formulir valid menampilkan pesan berhasil dan data tersimpan.
-- Muat ulang halaman tidak mengirim ulang POST atau menambah record.
-- Formulir tidak valid menampilkan pesan kesalahan.
-- Nilai yang sudah diisi tetap tampil kembali setelah validasi gagal.
-- Atribut data-validation sudah dikembalikan menjadi contact.
-- - Database:
-- Tabel: tbl_kontak_2611500061
-- Jumlah record saat ekspor: 5
-- Berkas ekspor terbaru: db_pwd_2611500061.sql
-- Ekspor mencakup struktur tabel dan data.
-- Kode, README.md, dan berkas SQL sudah diperiksa
+## Kegiatan yang Dilakukan
+
+- Menyalin hasil pekerjaan dari pertemuan 11 (P11) untuk dijadikan dasar pengerjaan pertemuan 12 (P12).
+- Memeriksa kembali tampilan website melalui localhost dan memastikan semua berkas sudah lengkap.
+- Memeriksa database dan memastikan tabel kontak P12 sudah siap digunakan.
+- Memahami bahwa menggabungkan input pengguna secara langsung ke dalam perintah SQL dapat berisiko karena karakter tertentu bisa mengubah susunan perintah SQL.
+- Menggunakan parameter agar data yang dimasukkan pengguna dipisahkan dari perintah SQL.
+- Memastikan jumlah, urutan, dan tipe parameter sesuai dengan kolom serta placeholder pada kueri.
+- Menambahkan `require_once("fungsi.php");` dan memastikan program masih berjalan dengan baik.
+- Memastikan `require_once("koneksi.php");` tetap digunakan.
+
+## Hasil Pemeriksaan Formulir
+
+- Saat halaman dibuka, metode yang digunakan adalah GET.
+- Saat formulir dikirim, metode yang digunakan adalah POST.
+- Tidak ditemukan kesalahan PHP.
+- Kode untuk mengambil dan menyesuaikan data formulir sudah ditambahkan ke `index.php`.
+- Pengujian spasi akan dilakukan pada tahap pengujian berikutnya.
+- Halaman P12 berhasil dibuka melalui browser tanpa menampilkan kesalahan PHP.
+- Pengujian setiap aturan validasi belum dilakukan pada tahap pemeriksaan awal.
+
+## Validasi Data Formulir
+
+- Program mengambil pilihan minat dalam bentuk array.
+- Pilihan yang diterima hanya HTML atau CSS.
+- Pengguna harus memilih minimal satu pilihan.
+- Pilihan yang sudah dipilih digabung menggunakan `implode()`.
+- Jika data yang dimasukkan tidak sesuai aturan, program akan menolaknya.
+- Pesan kesalahan ditampilkan sesuai dengan kesalahan yang terjadi.
+- Data yang sudah diisi tetap muncul kembali ketika validasi gagal.
+
+## Penyimpanan Data ke Database
+
+- Data formulir yang valid berhasil disimpan ke tabel `tbl_kontak_2611500061`.
+- Data yang berhasil disimpan dapat dilihat melalui phpMyAdmin.
+- Atribut formulir `data-validation` sudah dikembalikan menjadi `contact`.
+- Kueri INSERT digunakan untuk memasukkan delapan nilai formulir ke dalam tabel.
+- Kueri menggunakan delapan placeholder (`?`).
+- Kolom `id` tidak dimasukkan karena sudah menggunakan `AUTO_INCREMENT`.
+
+## Pemeriksaan Kueri dan Parameter
+
+- Nama tabel, delapan kolom, dan delapan placeholder sudah diperiksa.
+- Statement disiapkan menggunakan `mysqli_prepare()` dengan koneksi `$koneksi` dan kueri `$sqlInsert`.
+- Hasil persiapan statement diperiksa menggunakan `if ($stmt)`.
+- Jika persiapan gagal, pesan kesalahan dan data formulir disimpan ke session.
+- Parameter dihubungkan menggunakan `mysqli_stmt_bind_param()`.
+- Terdapat delapan variabel yang sesuai dengan delapan placeholder.
+- Semester menggunakan tipe integer (`i`), sedangkan tujuh data lainnya menggunakan tipe string (`s`).
+- Jumlah, urutan, dan tipe parameter sudah diperiksa dan sesuai.
+- Hasil `mysqli_stmt_execute()` diperiksa menggunakan percabangan `if`.
+- Jika berhasil, pesan keberhasilan disimpan ke session.
+- Jika gagal, pesan kesalahan dan data formulir sebelumnya disimpan ke session.
+- Fungsi `mysqli_stmt_close($stmt)` diletakkan setelah pemeriksaan hasil eksekusi dan masih berada di dalam blok `if ($stmt)`.
+- Urutan penutupan statement sudah diperiksa dan benar.
+
+## Hasil Pengujian Penyimpanan
+
+- Terdapat lima data yang terlihat pada tabel `tbl_kontak_2611500061`.
+- Data nomor 4 dan 5 memiliki isi yang sama karena formulir valid dikirim sebanyak dua kali.
+- Data yang tersimpan sudah sesuai dengan informasi yang dikirim melalui formulir.
+- Kode untuk menangani kegagalan `mysqli_stmt_execute()` sudah diperiksa.
+- Pengujian kegagalan INSERT tidak dilakukan dengan mengubah tabel atau database.
+
+## Hasil Pengujian Akhir
+
+- Ketika formulir diisi dengan benar, muncul pesan berhasil dan data tersimpan ke database.
+- Saat halaman dimuat ulang, formulir tidak mengirim ulang data POST dan tidak menambahkan data baru.
+- Ketika formulir diisi dengan data yang tidak sesuai, pesan kesalahan akan ditampilkan.
+- Data yang sudah diisi tetap muncul kembali setelah validasi gagal.
+- Atribut `data-validation` sudah dikembalikan menjadi `contact`.
+
+## Pemeriksaan Database dan Berkas
+
+- Nama tabel database: `tbl_kontak_2611500057`.
+- Jumlah data saat proses ekspor: 5 record.
+- Nama berkas ekspor terbaru: `db_pwd_2611500057.sql`.
+- Berkas ekspor sudah mencakup struktur tabel dan data di dalamnya.
+- Kode program, `README.md`, dan berkas SQL sudah diperiksa kembali.
+
+## Kesimpulan
+
+Pada pertemuan 12 ini, saya melanjutkan pekerjaan dari pertemuan sebelumnya dengan memeriksa tampilan website, formulir, validasi data, dan penyimpanan ke database. Saya juga mempelajari penggunaan prepared statement agar proses penyimpanan data lebih aman. Dari kegiatan ini, saya menjadi lebih memahami cara mengolah data formulir, memeriksa kesalahan, dan memastikan data berhasil tersimpan ke database dengan benar.

@@ -294,7 +294,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 pada tahun akademik <?= bersihkan($tahunAkademik); ?>.
             </p>
 
-            <img src="img/foto-profil.jpg" alt="Foto profil Cinta Bunda Feliani" />
+            <img src="img/foto-profil.jpeg" alt="Foto profil Cantika" />
         </section>
 
         <section id="about">
