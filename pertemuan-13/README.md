@@ -25,8 +25,8 @@
   **Status pemeriksaan:** [Berhasil]
   **Catatan kendala:**
   ["Tidak ada".]
-- Nama basis data: db_pwd_2611500061
-- Nama tabel: tbl_kontak_2611500061
+- Nama basis data: db_pwd_2611500057
+- Nama tabel: tbl_kontak_2611500057
 - Atribut primary key: id
 - Tipe data id: INT
 - AUTO_INCREMENT: Ya
@@ -71,7 +71,7 @@
 ### 1. Kueri SELECT
 
 sql
-SELECT \* FROM tbl_kontak_2611500061 WHERE id = ?
+SELECT \* FROM tbl_kontak_2611500057 WHERE id = ?
 
 ### 2. Penggunaan MySQLi Prepared Statement
 
