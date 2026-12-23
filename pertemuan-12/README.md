@@ -33,7 +33,7 @@
 
 ## Penyimpanan Data ke Database
 
-- Data formulir yang valid berhasil disimpan ke tabel `tbl_kontak_2611500061`.
+- Data formulir yang valid berhasil disimpan ke tabel `tbl_kontak_2611500057`.
 - Data yang berhasil disimpan dapat dilihat melalui phpMyAdmin.
 - Atribut formulir `data-validation` sudah dikembalikan menjadi `contact`.
 - Kueri INSERT digunakan untuk memasukkan delapan nilai formulir ke dalam tabel.
@@ -58,7 +58,7 @@
 
 ## Hasil Pengujian Penyimpanan
 
-- Terdapat lima data yang terlihat pada tabel `tbl_kontak_2611500061`.
+- Terdapat lima data yang terlihat pada tabel `tbl_kontak_2611500057`.
 - Data nomor 4 dan 5 memiliki isi yang sama karena formulir valid dikirim sebanyak dua kali.
 - Data yang tersimpan sudah sesuai dengan informasi yang dikirim melalui formulir.
 - Kode untuk menangani kegagalan `mysqli_stmt_execute()` sudah diperiksa.
